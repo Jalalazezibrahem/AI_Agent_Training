@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Business Brain</title>
+</head>
+<body>
+
+<h1>AI Business Brain</h1>
+
+<h2>Create Company Profile</h2>
+
+<form action="/company/create" method="POST">
+    <input name="company_name" placeholder="Company Name" required><br><br>
+    <input name="industry" placeholder="Industry" required><br><br>
+    <input name="business_goal" placeholder="Business Goal" required><br><br>
+    <input name="products" placeholder="Products / Services" required><br><br>
+    <button type="submit">Create Company</button>
+</form>
+
+<hr>
+
+<h2>Companies</h2>
+
+{% for company in companies %}
+    <p>
+        <a href="/company/{{ company[0] }}">
+            {{ company[1] }} - {{ company[2] }}
+        </a>
+    </p>
+{% else %}
+    <p>No companies yet.</p>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ company.company_name }} Dashboard</title>
+</head>
+<body>
+
+<a href="/">← Back</a>
+
+<h1>{{ company.company_name }}</h1>
+
+<p><b>Industry:</b> {{ company.industry }}</p>
+<p><b>Goal:</b> {{ company.business_goal }}</p>
+<p><b>Products:</b> {{ company.products }}</p>
+
+<hr>
+
+<h2>Analyze Customer Message</h2>
+
+<form action="/company/{{ company.id }}/analyze" method="POST">
+    <textarea 
+        name="message" 
+        rows="6" 
+        cols="70" 
+        placeholder="Paste customer message here..."
+        required
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">Analyze</button>
+</form>
+
+<hr>
+
+<h2>Analysis History</h2>
+
+{% for item in analyses %}
+    <div style="border:1px solid #ccc; padding:15px; margin-bottom:15px;">
+        <p><b>Customer Message:</b> {{ item[0] }}</p>
+        <p><b>Intent:</b> {{ item[1] }}</p>
+        <p><b>Sentiment:</b> {{ item[2] }}</p>
+        <p><b>Lead Score:</b> {{ item[3] }}</p>
+        <p><b>Lead Status:</b> {{ item[4] }}</p>
+        <p><b>Recommended Action:</b> {{ item[5] }}</p>
+        <p><b>Suggested Reply:</b> {{ item[6] }}</p>
+        <small>{{ item[7] }}</small>
+    </div>
+{% else %}
+    <p>No analyses yet.</p>
+{% endfor %}
+
+</body>
+</html>

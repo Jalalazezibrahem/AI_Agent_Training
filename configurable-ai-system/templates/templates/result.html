@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<h2>Analysis Result</h2>
+
+<p><b>Intent:</b> {{ result.intent }}</p>
+<p><b>Sentiment:</b> {{ result.sentiment }}</p>
+<p><b>Lead Score:</b> {{ result.lead_score }}</p>
+<p><b>Lead Status:</b> {{ result.lead_status }}</p>
+<p><b>Recommended Action:</b> {{ result.recommended_action }}</p>
+
+<h3>Suggested Reply:</h3>
+<p>{{ result.suggested_reply }}</p>
+
+<br>
+<a href="/">← Back</a>
+
+</body>
+</html>
